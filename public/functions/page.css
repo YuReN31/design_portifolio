@@ -177,9 +177,7 @@ section.name {
   font-weight: bold;
 }
 
-section.name .hero-title {
-  animation: name 2s cubic-bezier(0.91, -0.45, 0.02, 1.11);
-}
+
 
 section.name p {
   font-size: clamp(1rem, 2.6vw, 1.35rem);
@@ -541,9 +539,155 @@ div.curriculum {
   div.curriculum { padding-top: 20px; }
 }
 
+/* =========================================================
+   ANIMAÇÃO DA HOME
+   ========================================================= */
+#home { position: relative; }
+section.name { z-index: 2; }
+
+/* --- Título escrito à mão --- */
+.name.play .write {
+  animation: write 1.9s cubic-bezier(.55, .1, .35, 1) .25s both;
+}
+@keyframes write {
+  from { clip-path: inset(-20% 100% -30% 0); opacity: .4; transform: translateY(6px); }
+  60%  { opacity: 1; }
+  to   { clip-path: inset(-20% -5% -30% 0); opacity: 1; transform: none; }
+}
+
+.name.play .subtitle {
+  animation: fadeUp .9s ease-out 1.6s both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); letter-spacing: .12em; }
+  to   { opacity: 1; transform: none; letter-spacing: normal; }
+}
+
+/* --- Paisagem --- */
+.scene { --px: 0; --py: 0; overflow: hidden; }
+.scene .depth {
+  transform: translate(calc(var(--px) * var(--depth) * -14px), calc(var(--py) * var(--depth) * -6px));
+  transition: transform .6s cubic-bezier(.2, .7, .3, 1);
+}
+.scene .enter, .scene .idle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.scene.play .rise   { animation: rise 1s cubic-bezier(.2, .9, .3, 1.12) var(--d) both; }
+.scene.play .drop   { animation: drop .9s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
+.scene.play .grow   { animation: grow .8s cubic-bezier(.3, 1.6, .5, 1) var(--d) both; }
+.scene.play .pole   { animation: pole .6s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
+.scene.play .unfurl { transform-origin: 100% 50%; animation: unfurl .7s cubic-bezier(.3, 1.5, .5, 1) var(--d) both; }
+
+@keyframes rise   { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes drop   { from { transform: translateY(-140px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes grow   { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes pole   { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes unfurl { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Árvores a balançar com o vento */
+.scene .sway { animation: sway var(--t, 5s) ease-in-out 2.6s infinite alternate; }
+@keyframes sway {
+  from { transform: rotate(-2.2deg); }
+  to   { transform: rotate(2.2deg); }
+}
+
+/* Bandeiras a ondular */
+.scene .wave {
+  transform-origin: 100% 50%;
+  animation: wave 1.8s ease-in-out 2.6s infinite alternate;
+}
+@keyframes wave {
+  0%   { transform: skewY(0deg) scaleX(1); }
+  50%  { transform: skewY(-4deg) scaleX(.93); }
+  100% { transform: skewY(3deg) scaleX(.98); }
+}
+
+/* Fumo da chaminé */
+.smoke circle {
+  fill: #ffffff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene.play .smoke circle { animation: smoke 3.6s ease-out infinite; }
+.scene.play .smoke circle:nth-child(1) { animation-delay: 2.4s; }
+.scene.play .smoke circle:nth-child(2) { animation-delay: 3.6s; }
+.scene.play .smoke circle:nth-child(3) { animation-delay: 4.8s; }
+@keyframes smoke {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.5); }
+  15%  { opacity: .75; }
+  100% { opacity: 0; transform: translate(26px, -90px) scale(2.2); }
+}
+
+/* --- Céu: nuvens e pássaros --- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  left: 0;
+  fill: #ffffff;
+  opacity: 0;
+}
+.sky.play .cloud { animation: cloudIn 1.5s ease-out var(--in) forwards, drift var(--dur) linear var(--delay) infinite; }
+.cloud.c1 { top: 14vh; width: clamp(110px, 14vw, 220px); --in: .6s; --dur: 70s; --delay: -24s; --o: .7; }
+.cloud.c2 { top: 42vh; width: clamp(80px, 9vw, 150px);  --in: .9s; --dur: 95s; --delay: -62s; --o: .5; }
+.cloud.c3 { top: 8vh;  width: clamp(70px, 7vw, 120px);  --in: 1.2s; --dur: 120s; --delay: -10s; --o: .45; }
+@keyframes cloudIn { to { opacity: var(--o); } }
+@keyframes drift {
+  from { transform: translateX(-25vw); }
+  to   { transform: translateX(110vw); }
+}
+
+.birds {
+  position: absolute;
+  top: 30vh;
+  left: 0;
+  width: 70px;
+  height: 40px;
+  opacity: 0;
+}
+.sky.play .birds { animation: fly 26s linear 3s infinite; }
+.bird {
+  position: absolute;
+  width: 18px;
+  fill: none;
+  stroke: #388a75;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  animation: flap .5s ease-in-out infinite alternate;
+}
+.bird.b1 { left: 0;    top: 12px; }
+.bird.b2 { left: 22px; top: 0;    width: 14px; animation-delay: -.2s; }
+.bird.b3 { left: 40px; top: 18px; width: 12px; animation-delay: -.35s; }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.4) translateY(-3px); } }
+@keyframes fly {
+  0%   { transform: translate(-10vw, 0); opacity: 0; }
+  4%   { opacity: .8; }
+  50%  { transform: translate(50vw, -6vh); }
+  90%  { opacity: .8; }
+  100% { transform: translate(110vw, 2vh); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .cloud.c2 { top: 50vh; }
+  .birds { top: 40vh; }
+}
+
+/* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  .smoke, .birds { display: none; }
+  .cloud { opacity: .55 !important; }
 }
