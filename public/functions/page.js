@@ -1,5 +1,5 @@
 const buttons = document.querySelectorAll('.navegation button');
-const sections = document.querySelectorAll('#content div');
+const sections = document.querySelectorAll('#content > div');
 const curriculum = document.getElementById('curriculum');
 const overlay = document.getElementById('overlay');
 const contacts = document.getElementById('contactsMenu');
@@ -22,15 +22,15 @@ const contacts = document.getElementById('contactsMenu');
 
 const pageConfig = {
   'home': {
-    title: 'Home - Design & Web Development',
+    title: 'Yuran Daniel - Design & Web Development',
   },
   'works': {
-    title: 'Projects - Design Portfolio',
+    title: 'My Works - Yuran Daniel',
   }
 };
 
 function updatePageTitle(sectionId) {
-  const config = pageConfig[sectionId] || { title: 'Yuren Daniel' };
+  const config = pageConfig[sectionId] || { title: 'Yuran Daniel' };
   document.title = config.title;
 }
 
@@ -40,7 +40,8 @@ function showSection(id, push = true) {
     sec.classList.add('hidden');
   });
 
-  const target = document.getElementById(id);
+  const target = document.getElementById(id) || document.getElementById('home');
+  id = target.id;
   target.classList.remove('hidden');
   target.classList.add('visible');
   updatePageTitle(id);
@@ -70,14 +71,30 @@ window.addEventListener('popstate', e => {
 function seeCV() {
   curriculum.style.display = 'block';
   overlay.style.display = 'block';
+  document.body.classList.add('no-scroll');
 }
 
 function closeCV() {
   curriculum.style.display = 'none';
   overlay.style.display = 'none';
+  document.body.classList.remove('no-scroll');
 }
 
-function socialMedia() {
+// Fecha o CV clicando fora do cartão
+curriculum.addEventListener('click', e => {
+  if (e.target === curriculum) closeCV();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeCV();
+    overlayy.classList.remove('active');
+    socialMediaOut();
+  }
+});
+
+function socialMedia(e) {
+  if (e) e.stopPropagation();
   contacts.style.display = 'block';
   contacts.classList.remove('out');
 }

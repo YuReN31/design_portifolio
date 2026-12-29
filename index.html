@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
+  <title>Yuran Daniel - Design & Web Development</title>
   <link rel="stylesheet" href="public/functions/page.css">
-  <link rel="stylesheet" href="public/functions/aurora-ia.css">
   <link rel="icon" type="image/png" href="public/images/others/picture.png"/>
-<meta name="description" content="Yuren - Portfólio  de Design & Web Development">
+<meta name="description" content="Yuran Daniel - Portfólio de Design & Web Development">
+  <meta name="theme-color" content="#ccd8d4">
   <style>
     .animation {
       position: fixed;
@@ -76,54 +76,30 @@
 </head>
 
 <body class="scroll">
-  <div class="overlay" id="overlay"></div>
+  <div class="overlay" id="overlay" onclick="closeCV()"></div>
 
-<div class="chat-ball" id="chatBall" onclick="toggleChat()" title="Aurora IA">
-    <div class="ball-icon"><img src="public/images/icons/chat-icon.png" alt="icon chatbot" height="60px"></div>
-</div>
 
-<div class="chat-container" id="chatContainer">
-    <div class="chat-header">
-        <span>Aurora IA</span>
-        <button class="close-chat" onclick="closeChat()" title="Fechar">x</button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-        <div class="message bot-message">
-            Olá! Sou a IA do Yuren Daniel <br> Chamo-me: Aurora <br> IA. Posso ajudar com informações sobre os projetos, design e desenvolvimento.
-        </div>
-    </div>
-    <div class="chat-input">
-        <textarea id="userInput" class="scroll" placeholder="Digite sua pergunta..." rows="1"></textarea>
-        <button id="sendButton" title="Enviar">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-            </svg>
-        </button>
-    </div>
-</div>
-
-<script src="public/functions/aurora-ia.js"></script>
 
 
  <nav aria-label="Navegação principal">
     <div class="contacts">
 
-      <img src="public/images/others/picture.png" alt="Picture of Yuren Daniel" class="picture" height="55px" width="55px"
-        onclick="socialMedia()" title="Redes Socias">
+      <img src="public/images/others/picture.png" alt="Picture of Yuran Daniel" class="picture" height="55px" width="55px"
+        onclick="socialMedia(event)" title="Redes Sociais" tabindex="0">
       <div class="contacts-menu" id="contactsMenu">
         <div class="top-contacts">
-          <img src="public/images/others/picture.png" alt="Picture of Yuren Daniel" class="picture-menu" height="55px"
+          <img src="public/images/others/picture.png" alt="Picture of Yuran Daniel" class="picture-menu" height="55px"
             width="55px" onclick="socialMediaOut()">
-          <h2>Hi, Yuren Daniel</h2>
+          <h2>Hi, Yuran Daniel</h2>
         </div>
         <p style="text-align: center;margin-top: 10px;">This is my social medias</p>
 
         <div class="social-media">
-          <div title="Github"><a href="https://github.com/YuReN31" target="_blank"><img src="public/images/icons/github-icon.png" alt="Icon Github" height="40px"
+          <div title="Github"><a href="https://github.com/YuReN31" target="_blank" rel="noopener"><img src="public/images/icons/github-icon.png" alt="Icon Github" height="40px"
                 width="40px"></a></div>
-          <div title="Instagram"><a href="http://instagram.com/yuren31_" target="_blank"><img src="public/images/icons/instagram-icon.png"
+          <div title="Instagram"><a href="http://instagram.com/yuren31_" target="_blank" rel="noopener"><img src="public/images/icons/instagram-icon.png"
                 alt="Icon Instagram" height="40px" width="40px"></a></div>
-          <div title="Facebook"><a href="https://www.facebook.com/yuren.daniel.1" target="_blank"><img
+          <div title="Facebook"><a href="https://www.facebook.com/yuren.daniel.1" target="_blank" rel="noopener"><img
                 src="public/images/icons/facebook-icon.png" alt="Icon Facebook" height="40px" width="40px"></a></div>
         </div>
       </div>
@@ -131,14 +107,14 @@
     <div class="navegation">
       <button title="Ir para Home Page" data-page="home" onclick="restartAnimation()">Home</button>
       <button title="Ver projectos" data-page="works">Works</button>
-      <div onclick="seeCV()" class="seemyCV" title="Curriculum Vitae">See CV</div>
+      <button type="button" onclick="seeCV()" class="seemyCV" title="Curriculum Vitae">See CV</button>
     </div>
   </nav>
 
-  <main id="content" onclick="socialMediaOut(), closeChat() ">
+  <main id="content" onclick="socialMediaOut()">
     <div id="home">
       <section class="name" id="name">
-        <img src="public/images/others/name.png" alt="i´m yuren" id="imagename" >
+        <h1 class="hero-title">I&rsquo;m Yuran Daniel.</h1>
         <p>a Design and Web Developer.</p>
       </section>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" overflow="hidden"
@@ -264,7 +240,7 @@ window["ExpressiveAnimatorPlayer"](
     <div id="works">
       <section class="works-header">
         <section class="work-name">
-        <img src="public/images/others/works-header.png" alt="works design" height="100%" class="imgno">
+        <h1 class="hero-title works-title">My Works</h1>
       </section>
       </section>
   <section class="gallery">
@@ -300,7 +276,7 @@ window["ExpressiveAnimatorPlayer"](
       <article class="item"><img src="https://picsum.photos/375/562?random=30" loading="lazy" alt="Project 30"></article>
   </section>
       
-  <p style="text-align: center; font-weight:bold;font-size:18px;">Feito com <strike>&thinsp;&thinsp;Amor&hearts;&thinsp;&thinsp;</strike> Código por Yuren Daniel </p>
+  <p class="footer-note">Feito com <strike>&thinsp;&thinsp;Amor&hearts;&thinsp;&thinsp;</strike> Código por Yuran Daniel </p>
 
   
   <section class="overlayy" id="overlayy">
@@ -312,7 +288,7 @@ window["ExpressiveAnimatorPlayer"](
     <div class="seeCV">
       <div class="curriculum-close">
         <h2>That's my Curriculum Vitae</h2>
-        <button onclick="closeCV()"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="0 -960 960 960"
+        <button type="button" onclick="closeCV()" aria-label="Fechar CV"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="0 -960 960 960"
             width="24px" fill="#12011e">
             <path
               d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
@@ -322,7 +298,7 @@ window["ExpressiveAnimatorPlayer"](
       <img src="public/images/others/CV-tiny.png" alt="Curriculum Vitae" width="100%" class="cvIMG" loading="lazy">
       <div>
         <button class="download"
-          onclick="downloadImage('public/images/others/CV-tiny.png', 'Yuren Daniel CV.png');">Download</button>
+          onclick="downloadImage('public/images/others/CV-tiny.png', 'Yuran Daniel CV.png');">Download</button>
       </div>
 
       <script src="public/functions/page.js"></script>
@@ -357,7 +333,6 @@ document.addEventListener('contextmenu', function(e) {
     return false;
 });
 </script>
-<script src="public/functions/aurora-ia.js"></script>
 
 </body>
 
