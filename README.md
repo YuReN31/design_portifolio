@@ -1,16 +1,14 @@
-# 🎨 Yuren Daniel – Portfólio & Chatbot IA
+# 🎨 Yuran Daniel – Portfólio
 
-<p>Portfólio interativo de Design & Desenvolvimento Web com chatbot inteligente integrado (Aurora IA).</p>
+<p>Portfólio interativo de Design & Desenvolvimento Web.</p>
 
--  Ver site real:[ Aqui](https://yuren-portifolio.page.gd/) 
+-  Ver site real: [Aqui](https://yuren-portifolio.page.gd/)
 
-   
 ## ✨ Funcionalidades
 
 - 🎭 **Portfólio Visual** – Galeria de projetos responsiva com modal de visualização
-- 🤖 **Aurora IA** – Chatbot inteligente com respostas sobre o portfólio
-- 📱 **Design Responsivo** – Funciona perfeitamente em todos os dispositivos
-- 📄 **Visualização de CV** – Modal para ver e baixar currículo
+- 📱 **Design Responsivo** – Adaptado a telemóveis (vertical e horizontal), tablets e desktop
+- 📄 **Visualização de CV** – Modal para ver e baixar currículo (fecha com Esc ou clique fora)
 - 🌐 **Menu Social** – Links diretos para redes sociais
 
 ---
@@ -19,31 +17,26 @@
 
 - HTML5, CSS3, JavaScript (Vanilla)
 - SVG Animations
-- Markdown Parser
-- Integração com Google Gemini AI
-
----
-⚠️ **Nota:** O chatbot requer configuração do backend (`api-gemini.php` não incluso) com chave de API válida.
+- Fontes locais: Work Sans e Allura
 
 ---
 
 ## 📁 Estrutura
 
 ```
-portfolio-yuren-daniel/
+design_portifolio/
 ├── public/
 │   ├── images/       # Ícones, fotos e projetos
-│   ├── fonts/        # WorkSans.ttf
+│   ├── fonts/        # WorkSans.ttf, Allura.ttf
 │   └── functions/    # CSS e JS
-├── index.html
-└── api-gemini.php    # Backend do chatbot(Não incluso)
+└── index.html
 ```
 
 ---
 
 ## 👨‍💻 Autor
 
-**Yuren Daniel**  
+**Yuran Daniel**  
 Designer & Desenvolvedor Web
 
 - GitHub: [@YuReN31](https://github.com/YuReN31)
@@ -54,3 +47,5 @@ Designer & Desenvolvedor Web
 ## 📄 Licença
 
 Projeto de uso pessoal e portfólio. Você pode usar como referência, mas mantenha os créditos apropriados.
+
+A fonte Allura é distribuída sob a SIL Open Font License.
