@@ -534,6 +534,7 @@ div.curriculum {
 @media (max-height: 560px) and (orientation: landscape) {
   section.name { top: 70px; }
   .hero-title { font-size: clamp(2.6rem, 9vh, 4.2rem); }
+  .hero-sign { width: clamp(220px, 46vw, 440px); }
   section.name p { font-size: 1rem; }
   .animation { width: 70%; left: 50%; transform: translateX(-50%); }
   div.curriculum { padding-top: 20px; }
@@ -545,18 +546,39 @@ div.curriculum {
 #home { position: relative; }
 section.name { z-index: 2; }
 
-/* --- Título escrito à mão --- */
-.name.play .write {
-  animation: write 1.9s cubic-bezier(.55, .1, .35, 1) .25s both;
+/* --- Título escrito à mão (cada letra é desenhada e depois preenchida) --- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-@keyframes write {
-  from { clip-path: inset(-20% 100% -30% 0); opacity: .4; transform: translateY(6px); }
-  60%  { opacity: 1; }
-  to   { clip-path: inset(-20% -5% -30% 0); opacity: 1; transform: none; }
+.hero-title.write { line-height: 0; font-size: 0; -webkit-text-stroke: 0; padding: 0; }
+.hero-sign {
+  display: block;
+  margin: 0 auto;
+  width: clamp(270px, 84vw, 820px);
+  height: auto;
+  overflow: visible;
 }
+.hero-sign path {
+  fill: #388a75;
+  stroke: #388a75;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.name.play .hero-sign path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation:
+    ink-draw 1.1s cubic-bezier(.45, .05, .35, 1) calc(.5s + var(--i) * .2s) forwards,
+    ink-fill .8s ease-out calc(1.25s + var(--i) * .2s) forwards;
+}
+@keyframes ink-draw { to { stroke-dashoffset: 0; } }
+@keyframes ink-fill { to { fill-opacity: 1; } }
 
 .name.play .subtitle {
-  animation: fadeUp .9s ease-out 1.6s both;
+  animation: fadeUp 1.2s ease-out 4.2s both;
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(14px); letter-spacing: .12em; }
@@ -574,11 +596,11 @@ section.name { z-index: 2; }
   transform-origin: 50% 100%;
 }
 
-.scene.play .rise   { animation: rise 1s cubic-bezier(.2, .9, .3, 1.12) var(--d) both; }
-.scene.play .drop   { animation: drop .9s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
-.scene.play .grow   { animation: grow .8s cubic-bezier(.3, 1.6, .5, 1) var(--d) both; }
-.scene.play .pole   { animation: pole .6s cubic-bezier(.3, 1.3, .5, 1) var(--d) both; }
-.scene.play .unfurl { transform-origin: 100% 50%; animation: unfurl .7s cubic-bezier(.3, 1.5, .5, 1) var(--d) both; }
+.scene.play .rise   { animation: rise 1.6s cubic-bezier(.2, .9, .3, 1.08) calc(var(--d) * 1.6) both; }
+.scene.play .drop   { animation: drop 1.3s cubic-bezier(.3, 1.35, .5, 1) calc(var(--d) * 1.6) both; }
+.scene.play .grow   { animation: grow 1.2s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) * 1.6) both; }
+.scene.play .pole   { animation: pole 1s cubic-bezier(.3, 1.25, .5, 1) calc(var(--d) * 1.6) both; }
+.scene.play .unfurl { transform-origin: 100% 50%; animation: unfurl 1.1s cubic-bezier(.3, 1.4, .5, 1) calc(var(--d) * 1.6) both; }
 
 @keyframes rise   { from { transform: translateY(105%); } to { transform: none; } }
 @keyframes drop   { from { transform: translateY(-140px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
@@ -587,7 +609,7 @@ section.name { z-index: 2; }
 @keyframes unfurl { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Árvores a balançar com o vento */
-.scene .sway { animation: sway var(--t, 5s) ease-in-out 2.6s infinite alternate; }
+.scene .sway { animation: sway calc(var(--t, 5s) * 1.3) ease-in-out 4.4s infinite alternate; }
 @keyframes sway {
   from { transform: rotate(-2.2deg); }
   to   { transform: rotate(2.2deg); }
@@ -596,7 +618,7 @@ section.name { z-index: 2; }
 /* Bandeiras a ondular */
 .scene .wave {
   transform-origin: 100% 50%;
-  animation: wave 1.8s ease-in-out 2.6s infinite alternate;
+  animation: wave 2.6s ease-in-out 4.6s infinite alternate;
 }
 @keyframes wave {
   0%   { transform: skewY(0deg) scaleX(1); }
@@ -611,10 +633,10 @@ section.name { z-index: 2; }
   transform-box: fill-box;
   transform-origin: center;
 }
-.scene.play .smoke circle { animation: smoke 3.6s ease-out infinite; }
-.scene.play .smoke circle:nth-child(1) { animation-delay: 2.4s; }
-.scene.play .smoke circle:nth-child(2) { animation-delay: 3.6s; }
-.scene.play .smoke circle:nth-child(3) { animation-delay: 4.8s; }
+.scene.play .smoke circle { animation: smoke 5s ease-out infinite; }
+.scene.play .smoke circle:nth-child(1) { animation-delay: 4s; }
+.scene.play .smoke circle:nth-child(2) { animation-delay: 5.66s; }
+.scene.play .smoke circle:nth-child(3) { animation-delay: 7.33s; }
 @keyframes smoke {
   0%   { opacity: 0; transform: translate(0, 0) scale(.5); }
   15%  { opacity: .75; }
@@ -632,13 +654,14 @@ section.name { z-index: 2; }
 .cloud {
   position: absolute;
   left: 0;
+  overflow: visible;
   fill: #ffffff;
   opacity: 0;
 }
-.sky.play .cloud { animation: cloudIn 1.5s ease-out var(--in) forwards, drift var(--dur) linear var(--delay) infinite; }
-.cloud.c1 { top: 14vh; width: clamp(110px, 14vw, 220px); --in: .6s; --dur: 70s; --delay: -24s; --o: .7; }
-.cloud.c2 { top: 42vh; width: clamp(80px, 9vw, 150px);  --in: .9s; --dur: 95s; --delay: -62s; --o: .5; }
-.cloud.c3 { top: 8vh;  width: clamp(70px, 7vw, 120px);  --in: 1.2s; --dur: 120s; --delay: -10s; --o: .45; }
+.sky.play .cloud { animation: cloudIn 2.5s ease-out var(--in) forwards, drift var(--dur) linear var(--delay) infinite; }
+.cloud.c1 { top: 10vh; width: clamp(110px, 14vw, 220px); --in: .6s; --dur: 70s; --delay: -24s; --o: .7; }
+.cloud.c2 { top: 17vh; width: clamp(80px, 9vw, 150px);  --in: .9s; --dur: 95s; --delay: -62s; --o: .5; }
+.cloud.c3 { top: 4vh;  width: clamp(70px, 7vw, 120px);  --in: 1.2s; --dur: 120s; --delay: -10s; --o: .45; }
 @keyframes cloudIn { to { opacity: var(--o); } }
 @keyframes drift {
   from { transform: translateX(-25vw); }
@@ -653,7 +676,7 @@ section.name { z-index: 2; }
   height: 40px;
   opacity: 0;
 }
-.sky.play .birds { animation: fly 26s linear 3s infinite; }
+.sky.play .birds { animation: fly 34s linear 5s infinite; }
 .bird {
   position: absolute;
   width: 18px;
@@ -661,7 +684,7 @@ section.name { z-index: 2; }
   stroke: #388a75;
   stroke-width: 1.8;
   stroke-linecap: round;
-  animation: flap .5s ease-in-out infinite alternate;
+  animation: flap .65s ease-in-out infinite alternate;
 }
 .bird.b1 { left: 0;    top: 12px; }
 .bird.b2 { left: 22px; top: 0;    width: 14px; animation-delay: -.2s; }
@@ -676,8 +699,15 @@ section.name { z-index: 2; }
 }
 
 @media (max-width: 600px) {
-  .cloud.c2 { top: 50vh; }
+  .cloud.c2 { top: 14vh; }
   .birds { top: 40vh; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  section.name { top: 64px; }
+  .hero-sign { width: clamp(220px, 44vw, 420px); }
+  .cloud.c1 { top: 6vh; }
+  .cloud.c2 { top: 12vh; }
 }
 
 /* Respeita quem prefere menos movimento */
